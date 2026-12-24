@@ -111,7 +111,7 @@ txt_file.write(f"\n{test_model}\n")
 
 test_model = test_model(test_loader, model, loss_function, device, train_set.dataset.classes)
 print(test_model)
-txt_file.write(f"\nModèle entrainé en {t_entrainement}s\n")
+txt_file.write(f"\nModèle entrainé en {t_entrainement}s sur {epoch_number} époques\n")
 
 txt_file.write("\nOptimiseur : SGD, lr = 0.1, momentum = 0\n")
 
