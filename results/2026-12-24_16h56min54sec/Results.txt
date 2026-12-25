@@ -1,0 +1,38 @@
+
+Model summary
+
+=================================================================================================================================================================
+
+                                         Layer Name                                          Number of trainable parameters  Number of non trainable parameters
+                                           Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1))                1792                              0                 
+                                                                                     ReLU()                   0                              0                 
+ BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)                 128                              0                 
+                                          Conv2d(64, 64, kernel_size=(3, 3), stride=(2, 2))               36928                              0                 
+                                                                                     ReLU()                   0                              0                 
+ BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)                 128                              0                 
+                                         Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1))               73856                              0                 
+                                                                                     ReLU()                   0                              0                 
+BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)                 256                              0                 
+                                        Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2))              147584                              0                 
+                                                                                     ReLU()                   0                              0                 
+BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)                 256                              0                 
+                                        Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1))              295168                              0                 
+                                                                                     ReLU()                   0                              0                 
+BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)                 512                              0                 
+                                      Linear(in_features=2304, out_features=512, bias=True)             1180160                              0                 
+                                                                                     ReLU()                   0                              0                 
+                                                              Dropout(p=0.5, inplace=False)                   0                              0                 
+                                       Linear(in_features=512, out_features=100, bias=True)               51300                              0                 
+=================================================================================================================================================================
+Total
+Trainable Parameters: 1788068
+
+Non Trainable Parameters: 0
+
+=================================================================================================================================================================
+
+<function test_model at 0x000001963D09C300>
+
+Modèle entrainé en 2627.060679912567s sur 100 époques
+
+Optimiseur : AdamW, lr = 0.001

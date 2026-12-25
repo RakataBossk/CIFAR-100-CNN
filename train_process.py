@@ -28,7 +28,10 @@ def train_model(epoch_number, train_loader,
                                                     "Balanced Accuracy", "F1-score","Kappa", 
                                                     "Top 2 Accuracy",
                                                     "Top 3 Accuracy"])
-
+    patience = 10
+    count = 0
+    best_accuracy = 0
+    
     for epoch in range(epoch_number) :
 
         model.train()
@@ -71,6 +74,17 @@ def train_model(epoch_number, train_loader,
        
         validation_epoch_scores = validate_model(validation_loader, model, 
                                                  loss_function, device, validation_epoch_scores)
+
+        if validation_epoch_scores["Accuracy"].iloc[-1] > best_accuracy:
+            best_accuracy = validation_epoch_scores["Accuracy"].iloc[-1]
+        else:
+            count += 1
+
+        if count == patience:
+            print("early stopping")
+            plot_score_graphs(training_epoch_scores, validation_epoch_scores, results_path, my_folder_name)
+            
+            return model
         
     plot_score_graphs(training_epoch_scores, validation_epoch_scores, results_path, my_folder_name)
     

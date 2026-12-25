@@ -14,7 +14,7 @@ from time import time
 
 epoch_number = 100
 batch_size = 32
-learning_rate = 0.1
+learning_rate = 0.001
 dataset_path = "C:\\Users\\yolo5\\Documents\\UQAC\\vision_artificielle\\projet_cifar100\\dataset"
 results_path = "C:\\Users\\yolo5\\Documents\\UQAC\\vision_artificielle\\projet_cifar100\\results"
 NUM_CLASSES = 100
@@ -97,7 +97,7 @@ get_model_information(model, txt_file)
 
 """ Perte et optimiseur """
 loss_function = nn.CrossEntropyLoss()
-optimizer = optim.SGD(model.parameters(), lr=learning_rate)
+optimizer = optim.AdamW(model.parameters(), lr=learning_rate)
 
 t0 = time()
 model = train_model(epoch_number, train_loader,
@@ -113,6 +113,8 @@ test_model = test_model(test_loader, model, loss_function, device, train_set.dat
 print(test_model)
 txt_file.write(f"\nModèle entrainé en {t_entrainement}s sur {epoch_number} époques\n")
 
-txt_file.write("\nOptimiseur : SGD, lr = 0.1, momentum = 0\n")
+txt_file.write("\nOptimiseur : AdamW, lr = 0.001\n")
+
+txt_file.write("\nTest avec plus de feature map par couche de convolution, sans padding same\n")
 
 txt_file.close()

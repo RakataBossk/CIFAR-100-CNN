@@ -36,3 +36,5 @@ Non Trainable Parameters: 0
 Modèle entrainé en 2589.50879573822s sur 100 époques
 
 Optimiseur : SGD, lr = 0.1, momentum = 0
+
+Le modèle sur apprend
