@@ -40,8 +40,4 @@ Non Trainable Parameters: 0
 
 <function test_model at 0x0000023F66BAC250>
 
-Modèle entrainé en 939.1025815010071s sur 100 époques
-
 Optimiseur : AdamW, lr = 0.001
-
-Test avec plus de feature map par couche de convolution, sans padding same

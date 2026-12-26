@@ -17,7 +17,7 @@ def compute_accuracy(labels, outputs) :
 
 def train_model(epoch_number, train_loader, 
                 validation_loader, model, 
-                optimizer, loss_function, device, results_path, my_folder_name) :
+                optimizer, scheduler, loss_function, device, results_path, my_folder_name) :
 
     training_epoch_scores = pd.DataFrame(columns=["Loss", "Accuracy",
                                                   "Balanced Accuracy", "F1-score","Kappa", 
@@ -59,6 +59,7 @@ def train_model(epoch_number, train_loader,
                 optimizer.zero_grad()
                 loss.backward()
                 optimizer.step()
+                scheduler.step()
 
                 running_loss += loss.item()
                 running_accuracy += accuracy
@@ -75,16 +76,16 @@ def train_model(epoch_number, train_loader,
         validation_epoch_scores = validate_model(validation_loader, model, 
                                                  loss_function, device, validation_epoch_scores)
 
-        if validation_epoch_scores["Accuracy"].iloc[-1] > best_accuracy:
-            best_accuracy = validation_epoch_scores["Accuracy"].iloc[-1]
-        else:
-            count += 1
-
-        if count == patience:
-            print("early stopping")
-            plot_score_graphs(training_epoch_scores, validation_epoch_scores, results_path, my_folder_name)
-            
-            return model
+        #if validation_epoch_scores["Accuracy"].iloc[-1] > best_accuracy:
+        #    best_accuracy = validation_epoch_scores["Accuracy"].iloc[-1]
+        #else:
+        #    count += 1
+#
+        #if count == patience:
+        #    print("early stopping")
+        #    plot_score_graphs(training_epoch_scores, validation_epoch_scores, results_path, my_folder_name)
+        #    
+        #    return model
         
     plot_score_graphs(training_epoch_scores, validation_epoch_scores, results_path, my_folder_name)
     
