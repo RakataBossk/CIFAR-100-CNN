@@ -1,4 +1,5 @@
 import torch
+import torch.nn as nn
 from tqdm import tqdm
 import pandas as pd
 import numpy as np
@@ -35,6 +36,10 @@ def train_model(epoch_number, train_loader,
     for epoch in range(epoch_number) :
 
         model.train()
+
+        for module in model.modules():
+            if isinstance(module, nn.BatchNorm2d):
+                module.eval()
 
         mini_batch_counter = 0
 

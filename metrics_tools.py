@@ -66,7 +66,7 @@ def create_score_df(training_epoch_scores, validation_epoch_scores, score_type):
     
     return score_df
 
-def show_compute_model_performances(y_true, y_predicted, loss, my_score_df, classes):
+def show_compute_model_performances(y_true, y_predicted, loss, my_score_df, classes, txt_file):
     
     scores = []
     
@@ -75,31 +75,38 @@ def show_compute_model_performances(y_true, y_predicted, loss, my_score_df, clas
     
     accuracy = accuracy_score(y_int_true, y_int_predicted)
     print("Accuracy: " + str(accuracy))
+    txt_file.write("Accuracy: " + str(accuracy))
     scores.extend([accuracy])
     
     balanced_accuracy = balanced_accuracy_score(y_int_true, y_int_predicted)
     print("Balanced Accuracy: " + str(balanced_accuracy))
+    txt_file.write("Balanced Accuracy: " + str(balanced_accuracy))
     scores.extend([balanced_accuracy])
     
     f1 = f1_score(y_int_true, y_int_predicted, average="macro")
     print("F1-score: " + str(f1))
+    txt_file.write("F1-score: " + str(f1))
     scores.extend([f1])
     
     kappa = cohen_kappa_score(y_int_true, y_int_predicted)
     print("Kappa: " + str(kappa))
+    txt_file.write("Kappa: " + str(kappa))
     scores.extend([kappa])
     
     if y_true.shape[1] <= 100:
         print(confusion_matrix(y_int_true, y_int_predicted))
+        txt_file.write(confusion_matrix(y_int_true, y_int_predicted))
     
     print(classification_report(y_int_true, y_int_predicted, target_names=classes))
+    txt_file.write(classification_report(y_int_true, y_int_predicted, target_names=classes))
     
     top_2 = top_k_accuracy_score(y_int_true, y_predicted, k=2)
     print("Top 2 Accuracy: " + str(top_2))
+    txt_file.write("Top 2 Accuracy: " + str(top_2))
     scores.extend([top_2])
     top_3 = top_k_accuracy_score(y_int_true, y_predicted, k=3)
-    
     print("Top 3 Accuracy: " + str(top_3))
+    txt_file.write("Top 3 Accuracy: " + str(top_3))
     scores.extend([top_3])
     
     my_score_df.loc[len(my_score_df)] = scores

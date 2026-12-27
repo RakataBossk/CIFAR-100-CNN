@@ -16,7 +16,7 @@ from metrics_tools import show_compute_model_performances
 #    return accuracy.item()
 
 @torch.no_grad()
-def test_model(test_loader, model, loss_function, device, classes) :
+def test_model(test_loader, model, loss_function, device, classes, txt_file) :
 
     print()
     print()
@@ -51,6 +51,6 @@ def test_model(test_loader, model, loss_function, device, classes) :
             mini_batch_counter += 1
 
     test_scores = show_compute_model_performances(np.array(all_labels), np.array(all_outputs), 
-                                                  running_loss / mini_batch_counter, test_scores, classes)
+                                                  running_loss / mini_batch_counter, test_scores, classes, txt_file)
 
     return running_loss / mini_batch_counter, 100. * (running_accuracy / mini_batch_counter)
